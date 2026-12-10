@@ -120,13 +120,22 @@ class TestInit {
     }
 
     @Test
-    void testMojoQuarkus3GradleGroovyAndKts() throws MojoExecutionException, MojoFailureException {
-        for (String currentFlavour : Arrays.asList(FlavourFacade.FLAVOUR_QUARKUS_3_GRADLE,
+    void testMojoQuarkusGradleGroovyAndKts() throws MojoExecutionException, MojoFailureException {
+        for (String currentFlavour : Arrays.asList(FlavourFacade.FLAVOUR_QUARKUS_4_GRADLE,
+                FlavourFacade.FLAVOUR_QUARKUS_4_GRADLE_KTS, FlavourFacade.FLAVOUR_QUARKUS_3_GRADLE,
                 FlavourFacade.FLAVOUR_QUARKUS_3_GRADLE_KTS)) {
             File projectDir = this.initConfigWorker(currentFlavour);
             createMojoInit(projectDir, currentFlavour).execute();
             Assertions.assertTrue(projectDir.exists());
         }
+    }
+
+    @Test
+    void testMojoQuarkusLatest() throws MojoExecutionException, MojoFailureException {
+        File projectDir = this.initConfigWorker(FlavourFacade.FLAVOUR_QUARKUS_LATEST);
+        createMojoInit(projectDir, FlavourFacade.FLAVOUR_QUARKUS_LATEST).execute();
+        File pomFile = new File(new File(projectDir, "fugerit-test-" + FlavourFacade.FLAVOUR_QUARKUS_LATEST), "pom.xml");
+        Assertions.assertTrue(pomFile.exists());
     }
 
     @Test
@@ -171,6 +180,11 @@ class TestInit {
         Assertions.assertThrows(ConfigRuntimeException.class, () -> ModuleFacade.toModuleList("base,freemarker,unsupported"));
         Assertions.assertThrows(ConfigRuntimeException.class,
                 () -> FlavourFacade.checkFlavour(context, FlavourFacade.FLAVOUR_QUARKUS_3));
+        FlavourContext contextJava17 = new FlavourContext(testFile, "group-id5", "artifact-id5", "3.0.0-SNAPSHOT", "17",
+                FlavourFacade.FLAVOUR_QUARKUS_4);
+        contextJava17.setAddLombok(Boolean.TRUE);
+        Assertions.assertThrows(ConfigRuntimeException.class,
+                () -> FlavourFacade.checkFlavour(contextJava17, FlavourFacade.FLAVOUR_QUARKUS_4));
         FlavourFacade.checkFlavour(context, FlavourFacade.FLAVOUR_QUARKUS_2);
         FlavourContext contextQuarkus2 = new FlavourContext(testFile, "group-id5", "artifact-id5", "3.0.0-SNAPSHOT", "11",
                 "unsupported");

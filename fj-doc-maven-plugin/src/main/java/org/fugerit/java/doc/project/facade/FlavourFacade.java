@@ -30,6 +30,14 @@ public class FlavourFacade {
 
     public static final String FLAVOUR_DIRECT = "direct";
 
+    public static final String FLAVOUR_QUARKUS_4 = "quarkus-4";
+
+    public static final String FLAVOUR_QUARKUS_4_GRADLE = "quarkus-4-gradle";
+
+    public static final String FLAVOUR_QUARKUS_4_GRADLE_KTS = "quarkus-4-gradle-kts";
+
+    public static final String FLAVOUR_QUARKUS_4_PROPERTIES = "quarkus-4-properties";
+
     public static final String FLAVOUR_QUARKUS_3 = "quarkus-3";
 
     public static final String FLAVOUR_QUARKUS_3_GRADLE = "quarkus-3-gradle";
@@ -58,18 +66,38 @@ public class FlavourFacade {
     }
 
     public static final Set<String> SUPPORTED_FLAVOURS = Collections.unmodifiableSet(
-            new HashSet<>(Arrays.asList(FLAVOUR_VANILLA, FLAVOUR_DIRECT, FLAVOUR_QUARKUS_3, FLAVOUR_QUARKUS_3_GRADLE,
-                    FLAVOUR_QUARKUS_3_GRADLE_KTS,
-                    FLAVOUR_QUARKUS_3_PROPERTIES, FLAVOUR_QUARKUS_2, FLAVOUR_MICRONAUT_4, FLAVOUR_SPRINGBOOT_3,
-                    FLAVOUR_OPENLIBERTY)));
+            new HashSet<>(Arrays.asList(FLAVOUR_VANILLA, FLAVOUR_DIRECT,
+                    FLAVOUR_QUARKUS_4, FLAVOUR_QUARKUS_4_GRADLE, FLAVOUR_QUARKUS_4_GRADLE_KTS, FLAVOUR_QUARKUS_4_PROPERTIES,
+                    FLAVOUR_QUARKUS_3, FLAVOUR_QUARKUS_3_GRADLE, FLAVOUR_QUARKUS_3_GRADLE_KTS, FLAVOUR_QUARKUS_3_PROPERTIES,
+                    FLAVOUR_QUARKUS_2, FLAVOUR_MICRONAUT_4, FLAVOUR_SPRINGBOOT_3, FLAVOUR_OPENLIBERTY)));
+
+    private static final Set<String> GRADLE_FLAVOURS = Collections.unmodifiableSet(
+            new HashSet<>(Arrays.asList(FLAVOUR_QUARKUS_4_GRADLE, FLAVOUR_QUARKUS_4_GRADLE_KTS,
+                    FLAVOUR_QUARKUS_3_GRADLE, FLAVOUR_QUARKUS_3_GRADLE_KTS)));
+
+    private static final Set<String> JAVA_21_FLAVOURS = Collections.unmodifiableSet(
+            new HashSet<>(Arrays.asList(FLAVOUR_QUARKUS_4, FLAVOUR_QUARKUS_4_GRADLE,
+                    FLAVOUR_QUARKUS_4_GRADLE_KTS, FLAVOUR_QUARKUS_4_PROPERTIES)));
+
+    private static final Set<String> JAVA_17_FLAVOURS = Collections.unmodifiableSet(
+            new HashSet<>(Arrays.asList(FLAVOUR_QUARKUS_3, FLAVOUR_QUARKUS_3_GRADLE,
+                    FLAVOUR_QUARKUS_3_GRADLE_KTS, FLAVOUR_QUARKUS_3_PROPERTIES,
+                    FLAVOUR_MICRONAUT_4, FLAVOUR_SPRINGBOOT_3, FLAVOUR_OPENLIBERTY)));
+
+    private static final Map<String, String> COPY_FLAVOUR_ALIAS = SafeFunction.get(() -> {
+        Map<String, String> map = new HashMap<>();
+        map.put(FLAVOUR_QUARKUS_4_PROPERTIES, FLAVOUR_QUARKUS_4);
+        map.put(FLAVOUR_QUARKUS_4_GRADLE_KTS, FLAVOUR_QUARKUS_4_GRADLE);
+        return Collections.unmodifiableMap(map);
+    });
 
     public static boolean isGradleKtsFlavour(String flavour) {
-        return FLAVOUR_QUARKUS_3_GRADLE_KTS.equals(flavour) || FLAVOUR_QUARKUS_3_GRADLE.equals(flavour);
+        return GRADLE_FLAVOURS.contains(flavour);
     }
 
     private static final Properties MAP_FLAVOURS = SafeFunction.get(() -> {
         Properties prop = new Properties();
-        prop.setProperty(FLAVOUR_QUARKUS_LATEST, FLAVOUR_QUARKUS_3);
+        prop.setProperty(FLAVOUR_QUARKUS_LATEST, FLAVOUR_QUARKUS_4);
         return prop;
     });
 
@@ -99,9 +127,9 @@ public class FlavourFacade {
 
     public static void checkFlavour(FlavourContext context, String actualFlavour) {
         int javaVersion = Integer.parseInt(context.getJavaRelease());
-        if ((FLAVOUR_QUARKUS_3.equals(actualFlavour) || FLAVOUR_MICRONAUT_4.equals(actualFlavour)
-                || FLAVOUR_SPRINGBOOT_3.equals(actualFlavour) || FLAVOUR_OPENLIBERTY.equals(actualFlavour))
-                && javaVersion < 17) {
+        if (JAVA_21_FLAVOURS.contains(actualFlavour) && javaVersion < 21) {
+            throw new ConfigRuntimeException(String.format("Minimum java version for %s is 21", actualFlavour));
+        } else if (JAVA_17_FLAVOURS.contains(actualFlavour) && javaVersion < 17) {
             throw new ConfigRuntimeException(String.format("Minimum java version for %s is 17", actualFlavour));
         } else if (FLAVOUR_QUARKUS_2.equals(actualFlavour) && javaVersion != 11) {
             log.info("quarkus 2 is a legacy flavour, javaRelease {} will default to '11'", javaVersion);
@@ -174,7 +202,8 @@ public class FlavourFacade {
 
     private static void initFlavour(FlavourContext context, String actualFlavour) throws IOException, TemplateException {
         // copy all resources
-        FeatureFacade.copyFlavourList(context.getProjectFolder(), actualFlavour);
+        String copyFlavour = COPY_FLAVOUR_ALIAS.getOrDefault(actualFlavour, actualFlavour);
+        FeatureFacade.copyFlavourList(context.getProjectFolder(), copyFlavour);
         // freemarker resources
         Map<String, Object> data = new HashMap<>();
         data.put("context", context);
