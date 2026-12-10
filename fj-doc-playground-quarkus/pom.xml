@@ -10,7 +10,7 @@
 	<name>fj-doc-playground-quarkus</name>
 	<properties>
 		<maven.deploy.skip>true</maven.deploy.skip>
-		<maven.compiler.release>17</maven.compiler.release>
+		<maven.compiler.release>21</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
@@ -44,11 +44,11 @@
 				<scope>import</scope>
 			</dependency>
 			<!-- Override junit versions fixed by fj-bom parent (6.0.3) to align
-			     with Quarkus BOM 3.37.2 which requires 6.1.1 for all JUnit components -->
+			     with Quarkus 4 BOM which requires 6.1.3 for all JUnit components -->
 			<dependency>
 				<groupId>org.junit.jupiter</groupId>
 				<artifactId>junit-jupiter</artifactId>
-				<version>6.1.2</version>
+				<version>6.1.3</version>
 				<scope>test</scope>
 			</dependency>
 			<dependency>
@@ -308,8 +308,9 @@
 				</property>
 			</activation>
 			<properties>
+				<quarkus.package.jar.enabled>false</quarkus.package.jar.enabled>
 				<skipITs>false</skipITs>
-				<quarkus.package.type>native</quarkus.package.type>
+				<quarkus.native.enabled>true</quarkus.native.enabled>
 			</properties>
 		</profile>
 
