@@ -43,6 +43,10 @@ NOTE: it is possible to set any property from 'add' goal, except 'projectFolder'
 | flavour      | model | description
 | vanilla       | maven | Vanilla java, with maven packaging
 | direct       | maven | Direct, similar to 'vanilla' but parameter 'addDirectPlugin' set to 'true' and 'addDocFacade' set to 'false'
+| quarkus-4        | maven | Based on link:https://quarkus.io/[Quarkus 4], with maven packaging (yaml)
+| quarkus-4-gradle | gradle | Based on link:https://quarkus.io/[Quarkus 4], with gradle packaging (yaml, Gradle 9.6+)
+| quarkus-4-gradle-kts | gradle-kts | Based on link:https://quarkus.io/[Quarkus 4], with gradle kotlin packaging (yaml, Gradle 9.6+)
+| quarkus-4-properties | maven | Based on link:https://quarkus.io/[Quarkus 4], with maven packaging (properties)
 | quarkus-3        | maven | Based on link:https://quarkus.io/[Quarkus 3], with maven packaging (yaml)
 | quarkus-3-gradle | gradle | Based on link:https://quarkus.io/[Quarkus 3], with gradle packaging (yaml)
 | quarkus-3-gradle-kts | gradle-kts | Based on link:https://quarkus.io/[Quarkus 3], with gradle kotlin packaging (yaml)
@@ -60,6 +64,70 @@ NOTE: it is possible to set any property from 'add' goal, except 'projectFolder'
 ====== Vanilla
 
 Vanilla flavour accepts all configuration options.
+
+[#flavour-quarkus-4]
+====== Quarkus 4
+
+Quarkus 4 flavour has the following specific configurations
+
+_Configuration_ : *YAML*
+
+_Java Packaging_ : *Maven*
+
+[cols="3*", options="header"]
+|====================================================================================================================================
+| parameter      | accepted value | note
+| addLombok      | _true_     | currently only generation with lombok is supported
+| javaRelease    | _21+_      | this flavour does not support java lower than 21
+|====================================================================================================================================
+
+[#flavour-quarkus-4-gradle]
+====== Quarkus 4 Gradle
+
+Quarkus 4 Gradle flavour has the following specific configurations (requires Gradle 9.6+)
+
+_Configuration_ : *YAML*
+
+_Java Packaging_ : *Gradle*
+
+[cols="3*", options="header"]
+|====================================================================================================================================
+| parameter      | accepted value | note
+| addLombok      | _true_     | currently only generation with lombok is supported
+| javaRelease    | _21+_      | this flavour does not support java lower than 21
+|====================================================================================================================================
+
+[#flavour-quarkus-4-gradle-kts]
+====== Quarkus 4 Gradle KTS
+
+Quarkus 4 Gradle KTS flavour has the following specific configurations (requires Gradle 9.6+)
+
+_Configuration_ : *YAML*
+
+_Java Packaging_ : *Gradle with Kotlin DSL*
+
+[cols="3*", options="header"]
+|====================================================================================================================================
+| parameter      | accepted value | note
+| addLombok      | _true_     | currently only generation with lombok is supported
+| javaRelease    | _21+_      | this flavour does not support java lower than 21
+|====================================================================================================================================
+
+[#flavour-quarkus-4-properties]
+====== Quarkus 4 Properties
+
+Quarkus 4 properties flavour has the following specific configurations
+
+_Configuration_ : *properties*
+
+_Java Packaging_ : *Maven*
+
+[cols="3*", options="header"]
+|====================================================================================================================================
+| parameter      | accepted value | note
+| addLombok      | _true_     | currently only generation with lombok is supported
+| javaRelease    | _21+_      | this flavour does not support java lower than 21
+|====================================================================================================================================
 
 [#flavour-quarkus-3]
 ====== Quarkus 3

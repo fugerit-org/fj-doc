@@ -10,12 +10,12 @@ For instance selecting :
 - *Group ID* : org.example.demo
 - *Artifact ID* : venus-demo
 - *Project Version* : 1.0.0
-- *Java Version* : 17
-- *Venus Version* : 8.11.2
-- *Flavour* : Quarkus 3
+- *Java Version* : 21
+- *Venus Version* : 8.18.10
+- *Flavour* : Quarkus 4
 - *Extensions* : fj-doc-base,fj-doc-freemarker,fj-doc-mod-fop (1)
 
-Will creates a new link:https://quarkus.io/[Quarkus 3] project with support and examples to generate documents in MarkDown, HTML, AsciiDOC, XSL-FO and PDF.
+Will create a new link:https://quarkus.io/[Quarkus 4] project with support and examples to generate documents in MarkDown, HTML, AsciiDOC, XSL-FO and PDF.
 
 The project will be a single zip containing a maven project and all the needed resource with a proof of concept document generation. (in a similar way to link:https://start.spring.io/[Spring Initializr] or link:https://code.quarkus.io/[Quarkus Project Launcher]).
 
