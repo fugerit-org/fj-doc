@@ -7,7 +7,7 @@
 Requirement :
 
 - maven 3.9.x
-- GraalVM 21+
+- GraalVM 25+ (or Docker/Podman with `-Dquarkus.native.container-build=true`)
 
 1. Build the app
 
