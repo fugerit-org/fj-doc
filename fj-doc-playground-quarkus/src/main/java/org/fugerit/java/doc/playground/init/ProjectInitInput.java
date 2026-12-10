@@ -22,7 +22,7 @@ public class ProjectInitInput {
     private String projectVersion;
 
     @Min(8)
-    @Max(21)
+    @Max(25)
     private Long javaVersion;
 
     @Pattern(regexp = "[A-Za-z0-9-\\.]+", flags = Pattern.Flag.DOTALL)
