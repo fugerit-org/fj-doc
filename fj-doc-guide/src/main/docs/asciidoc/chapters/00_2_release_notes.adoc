@@ -6,6 +6,10 @@ Whereas the link:https://github.com/fugerit-org/fj-doc/blob/main/CHANGELOG.md[CH
 [#doc-release-notes-unreleased]
 ==== Unreleased
 
+- `quarkus-version` set to `4.0.2` across `fj-doc-playground-quarkus` and `fj-doc-native-quarkus` (Java 21+, UBI 10 Dockerfiles, updated native profile) link:https://github.com/fugerit-org/fj-doc/issues/701[#701]
+- fj-doc-maven-plugin: add `quarkus-4`, `quarkus-4-properties`, `quarkus-4-gradle`, and `quarkus-4-gradle-kts` init flavours (with `quarkus-latest` mapped to `quarkus-4` and `quarkus-3*` preserved) and expose them in playground project init UI link:https://github.com/fugerit-org/fj-doc/issues/701[#701]
+- fj-doc-guide: document Quarkus 4 flavours and requirements in Maven plugin `init` guide and quickstart link:https://github.com/fugerit-org/fj-doc/issues/701[#701]
+
 [#doc-release-notes-8-18-10]
 ==== Version 8.18.10 [2026-11-22]
 

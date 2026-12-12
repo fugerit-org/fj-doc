@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `quarkus-version` set to `4.0.2` in parent `pom.xml` <https://github.com/fugerit-org/fj-doc/issues/701>
+- fj-doc-playground-quarkus - migrate module to Quarkus 4 (Java 21+, JUnit 6.1.3 alignment, updated native profile), expose Quarkus 4 flavours and Java 25 option in project init UI (`DocProjectInit.jsx`), and raise `ProjectInitInput` max `javaVersion` to 25 <https://github.com/fugerit-org/fj-doc/issues/701>
+- fj-doc-native-quarkus - migrate native test module to Quarkus 4 (Java 21+, compiler plugin 3.16.0, JUnit 6.1.3, updated native profile, UBI 10 Dockerfiles, and `DocResource` cleanup) <https://github.com/fugerit-org/fj-doc/issues/701>
+
+### Added
+
+- fj-doc-maven-plugin - add `quarkus-4`, `quarkus-4-properties`, `quarkus-4-gradle`, and `quarkus-4-gradle-kts` init flavours (default `4.0.2`, Java 21+ validation, UBI 10 Dockerfiles, `quarkus-junit`, Gradle `integrationTest` source set, and `quarkus-latest` mapped to `quarkus-4`) while preserving `quarkus-3*` flavours <https://github.com/fugerit-org/fj-doc/issues/701>
+- fj-doc-guide - document Quarkus 4 init flavours and requirements in `02_2_maven_plugin_init.adoc`, quickstart, and playground docs <https://github.com/fugerit-org/fj-doc/issues/701>
+
 ## [8.18.10] - 2026-11-22
 
 ### Fixed
