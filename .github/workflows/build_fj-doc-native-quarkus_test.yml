@@ -53,9 +53,9 @@ jobs:
           key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
           restore-keys: ${{ runner.os }}-m2
 
-      # build all projects modules
+      # build modules required by fj-doc-native-quarkus
       - name: Build project
-        run: mvn clean install
+        run: mvn clean install -pl fj-doc-native-quarkus -am
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -68,9 +68,7 @@ jobs:
       - name: Native build and test
         run: |
           cd fj-doc-native-quarkus
-          echo "*** 1. build native executable ***"
-          mvn verify package -Dnative -Dquarkus.native.container-build=true -Dquarkus.container-image.build=true -P test
-          echo "*** 2. test native executable ***"
-          mvn verify test-compile failsafe:integration-test -Dnative
+          echo "*** build and test native executable ***"
+          mvn verify -Dnative -Dquarkus.native.container-build=true -Dquarkus.container-image.build=true -P test
 
 
