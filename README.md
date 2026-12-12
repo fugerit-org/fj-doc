@@ -58,14 +58,14 @@ goal of maven plugin, for example, running the command :
 ```shell
 mvn org.fugerit.java:fj-doc-maven-plugin:init \
 -DgroupId=org.example.doc \
--DartifactId=fugerit-demo-quarkus-3 \
--Dflavour=quarkus-3 \
+-DartifactId=fugerit-demo-quarkus-4 \
+-Dflavour=quarkus-4 \
 -DaddJacoco=true \
 -DaddFormatting=true \
 -DwithCI=GitHub
 ```
 It will create a new folder as for the {artifactId} parameter 
-(in our example : *fugerit-demo-quarkus-3*)
+(in our example : *fugerit-demo-quarkus-4*)
 
 ## Usage
 

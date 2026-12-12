@@ -26,11 +26,15 @@ import StatusAlert from '../components/StatusAlert';
 import { getExtensionsList, initProject } from '../api/projectApi';
 import { getAvailableVersions } from '../api/metaApi';
 
-const JAVA_VERSIONS = [8, 11, 17, 21];
+const JAVA_VERSIONS = [8, 11, 17, 21, 25];
 
 const FLAVOURS = [
   { value: 'vanilla', label: 'Vanilla (Simple library project)' },
-  { value: 'quarkus-3', label: 'Quarkus 3 — Maven, YAML config (Recommended)' },
+  { value: 'quarkus-4', label: 'Quarkus 4 — Maven, YAML config (Recommended)' },
+  { value: 'quarkus-4-gradle', label: 'Quarkus 4 — Gradle Groovy' },
+  { value: 'quarkus-4-gradle-kts', label: 'Quarkus 4 — Gradle Kotlin' },
+  { value: 'quarkus-4-properties', label: 'Quarkus 4 — Maven, Properties config' },
+  { value: 'quarkus-3', label: 'Quarkus 3 — Maven, YAML config (LTS)' },
   { value: 'quarkus-3-gradle', label: 'Quarkus 3 — Gradle Groovy' },
   { value: 'quarkus-3-gradle-kts', label: 'Quarkus 3 — Gradle Kotlin' },
   { value: 'quarkus-3-properties', label: 'Quarkus 3 — Maven, Properties config' },

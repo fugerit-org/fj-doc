@@ -48,9 +48,9 @@ Open : [http://localhost:3000/fj-doc-playground/home/](http://localhost:3000/fj-
 
 ## 4. required software
 
-- jdk 11 (tested with oracle jdk 11.0.16.1)
-- apache maven (tested with apache maven 3.8.7)
-- node (tested with node js 18.12.1)
+- jdk 21+ (Quarkus 4 requires Java 21 or later)
+- apache maven 3.9+
+- node 22+ (for React frontend build)
 
 ## 5. modules currently supported in playground : 
 

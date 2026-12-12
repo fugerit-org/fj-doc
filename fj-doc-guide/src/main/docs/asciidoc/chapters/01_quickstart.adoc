@@ -12,14 +12,14 @@ Just run the org.fugerit.java:fj-doc-maven-plugin:init plugin :
 mvn org.fugerit.java:fj-doc-maven-plugin:init \
 -DgroupId=org.example.doc \
 -DartifactId=fugerit-demo \
--Dflavour=quarkus-3 \
+-Dflavour=quarkus-4 \
 -Dextensions=base,freemarker,mod-fop
 ----
 
 And you will get a project folder named after the artifactId.
 See the README.md in the project folder for further information.
 
-In case of 'quarkus-3' flavour, for instance, simply :
+In case of 'quarkus-4' flavour, for instance, simply :
 
 [source,shell]
 ----

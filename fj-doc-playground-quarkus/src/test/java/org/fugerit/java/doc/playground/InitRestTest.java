@@ -16,6 +16,7 @@ import java.io.File;
 import java.io.IOException;
 
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.notNullValue;
 
 @QuarkusTest
 @Slf4j
@@ -47,6 +48,15 @@ class InitRestTest {
         this.testWorker("/project/init", "request/payload/init/init_ko_1.json", 200);
         this.testWorker("/project/init", "request/payload/init/init_ko_2.json", 400);
         this.testWorker("/project/init", "request/payload/init/init_ko_3.json", 400);
+        given()
+                .when()
+                .accept(MediaType.APPLICATION_JSON)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(getInput("request/payload/init/init_ok_quarkus4.json"))
+                .post(TestConsts.BASE_API_PATH + "/project/init")
+                .then()
+                .statusCode(200)
+                .body("content", notNullValue());
         Assertions.assertTrue(Boolean.TRUE); // the condition is actually checked by rest assured
     }
 
