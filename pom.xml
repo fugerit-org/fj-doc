@@ -130,8 +130,6 @@
 		<module>fj-doc-tool</module>
 		<module>fj-doc-maven-plugin</module>
 		<module>fj-doc-sample</module>
-		<module>fj-doc-playground-quarkus</module>
-		<module>fj-doc-native-quarkus</module>
 		<module>fj-doc-guide</module>
 	</modules>
 
@@ -400,6 +398,17 @@
             <properties>
                 <kotlin.version>${kotlin-version-jdk8ok}</kotlin.version>
             </properties>
+        </profile>
+
+        <profile>
+            <id>java-jdk21on</id>
+            <activation>
+                <jdk>[21,)</jdk>
+            </activation>
+            <modules>
+                <module>fj-doc-playground-quarkus</module>
+                <module>fj-doc-native-quarkus</module>
+            </modules>
         </profile>
 
 		<profile>
