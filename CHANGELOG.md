@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `quarkus-version` set to `4.0.2` in parent `pom.xml` <https://github.com/fugerit-org/fj-doc/issues/701>
+- `quarkus-version` set to `4.0.2.1` in parent `pom.xml` <https://github.com/fugerit-org/fj-doc/issues/701>
 - fj-doc-playground-quarkus - migrate module to Quarkus 4 (Java 21+, JUnit 6.1.3 alignment, updated native profile), expose Quarkus 4 flavours and Java 25 option in project init UI (`DocProjectInit.jsx`), and raise `ProjectInitInput` max `javaVersion` to 25 <https://github.com/fugerit-org/fj-doc/issues/701>
 - fj-doc-native-quarkus - migrate native test module to Quarkus 4 (Java 21+, compiler plugin 3.16.0, JUnit 6.1.3, updated native profile, UBI 10 Dockerfiles, and `DocResource` cleanup) <https://github.com/fugerit-org/fj-doc/issues/701>
 
